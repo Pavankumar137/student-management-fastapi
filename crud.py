@@ -3,7 +3,7 @@ from models import Student
 # from schemas import Student as StudentSchema
 from schemas import StudentCreate,StudentUpdate,StudentResponse
 
-# post
+
 def create_student(db:Session,student:StudentCreate):
     new_student= Student(
         id = student.id,
@@ -16,17 +16,17 @@ def create_student(db:Session,student:StudentCreate):
     db.refresh(new_student)
 
     return new_student
-#get
+
 def get_students(db:Session):
     students = db.query(Student).all()
     return students
 
-#get students by "ID"
+
 def get_student(db:Session,student_id:int):
     student = db.query(Student).filter(Student.id == student_id).first()
     return student
 
-#put
+
 def update_students(db:Session,student_id:int,student:StudentUpdate):
 
     existing_student=(
@@ -41,7 +41,7 @@ def update_students(db:Session,student_id:int,student:StudentUpdate):
 
     return existing_student
 
-#delete
+
 def delete_student(db:Session,student_id:int):
     student = (
         db.query(Student).filter(Student.id==student_id).first()
