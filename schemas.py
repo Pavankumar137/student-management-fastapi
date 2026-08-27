@@ -1,20 +1,39 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
-# class Student(BaseModel):
-#     id:  int
-#     course : str
-#     location : str
 
-#HTTP Exception
 class StudentCreate(BaseModel):
-    id: int
-    course: str
-    location: str
+    course: str = Field(
+        min_length=2,
+        max_length=100,
+    )
+    location: str = Field(
+        min_length=2,
+        max_length=100,
+    )
 
 
 class StudentUpdate(BaseModel):
-    course: str
-    location: str
+    course: str = Field(
+        min_length=2,
+        max_length=100,
+    )
+    location: str = Field(
+        min_length=2,
+        max_length=100,
+    )
+
+
+class PartialStudentUpdate(BaseModel):
+    course: str | None = Field(
+        default=None,
+        min_length=2,
+        max_length=100,
+    )
+    location: str | None = Field(
+        default=None,
+        min_length=2,
+        max_length=100,
+    )
 
 
 class StudentResponse(BaseModel):
@@ -22,5 +41,21 @@ class StudentResponse(BaseModel):
     course: str
     location: str
 
-    class Config:
-        from_attributes = True  
+    model_config = ConfigDict(from_attributes=True)
+
+
+class UserCreate(BaseModel):
+    username: str
+    password: str
+
+
+class UserResponse(BaseModel):
+    id: int
+    username: str
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class UserLogin(BaseModel):
+    username: str
+    password: str
